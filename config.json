@@ -1,0 +1,35 @@
+{
+  "name": "Heizungsschema Studio",
+  "version": "2.0.0",
+  "slug": "heizungsschema_studio",
+  "description": "Animiertes SVG-Heizungsschema-Editor für Home Assistant",
+  "url": "https://github.com/yourusername/heizungsschema-studio-addon",
+  "arch": ["aarch64", "amd64", "armhf", "armv7", "i386"],
+  "startup": "application",
+  "boot": "auto",
+  "ports": {
+    "7842/tcp": 7842
+  },
+  "ports_description": {
+    "7842/tcp": "Heizungsschema Studio Web-Interface"
+  },
+  "ingress": true,
+  "ingress_port": 7842,
+  "panel_icon": "mdi:heating-coil",
+  "panel_title": "Heizungsschema",
+  "options": {
+    "auto_export_path": "/share/heizungsschema/",
+    "ha_token_env": false
+  },
+  "schema": {
+    "auto_export_path": "str",
+    "ha_token_env": "bool"
+  },
+  "map": [
+    "share:rw",
+    "config:r"
+  ],
+  "homeassistant_api": true,
+  "hassio_api": true,
+  "auth_api": true
+}
